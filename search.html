@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Products | Ananya Collection</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FCF9F9;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex flex-col">
+                    <a href="index.html" class="serif-font text-3xl font-bold tracking-tight text-stone-900 hover:opacity-90 transition">
+                        Ananya <span class="text-rose-500 font-light italic">Collection</span>
+                    </a>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-stone-400 font-semibold mt-0.5">The Luxury Doll Boutique</span>
+                </div>
+
+                <nav class="hidden md:flex space-x-10 text-sm font-medium tracking-wide uppercase text-stone-600">
+                    <a href="index.html" class="hover:text-stone-900 pb-1 transition-all">Home</a>
+                    <a href="shop.html" class="hover:text-stone-900 pb-1 transition-all">Shop All</a>
+                    <a href="categories.html" class="hover:text-stone-900 pb-1 transition-all">Categories</a>
+                    <a href="about.html" class="hover:text-stone-900 pb-1 transition-all">Our Story</a>
+                    <a href="contact.html" class="hover:text-stone-900 pb-1 transition-all">Contact Us</a>
+                </nav>
+
+                <div class="flex items-center space-x-6 text-stone-700">
+                    <a href="search.html" class="text-rose-500"><i class="fa-solid fa-magnifying-glass text-lg"></i></a>
+                    <a href="dashboard.html" class="hover:text-rose-500 transition"><i class="fa-regular fa-user text-lg"></i></a>
+                    <a href="cart.html" class="hover:text-rose-500 transition relative flex items-center">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="nav-cart-count" class="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH HERO BAR -->
+    <div class="bg-stone-100 py-16">
+        <div class="max-w-3xl mx-auto px-4 text-center space-y-4">
+            <h1 class="serif-font text-3xl md:text-4xl text-stone-900">What are you looking for?</h1>
+            <p class="text-xs text-stone-500 uppercase tracking-widest">Search our premium collection of luxury handcrafted dolls</p>
+            
+            <!-- Real-time Input Box -->
+            <div class="relative mt-6 max-w-2xl mx-auto shadow-md">
+                <input type="text" id="search-input" oninput="performSearch()" placeholder="Type doll name, category, fabric type..." class="w-full p-4 pl-6 pr-12 border border-stone-200 text-sm focus:outline-none focus:border-stone-900 rounded-sm bg-white text-stone-800 tracking-wide">
+                <div class="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400">
+                    <i class="fa-solid fa-magnifying-glass text-base"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH RESULTS SECTION -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex justify-between items-center border-b border-stone-100 pb-4 mb-8">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-stone-900">Search Results</h3>
+            <span id="results-count" class="text-xs text-stone-500 font-medium">Type something to begin search...</span>
+        </div>
+
+        <!-- Dynamic Grid Container -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <!-- JavaScript items automatic load honge yahan -->
+        </div>
+
+        <!-- No Results Message -->
+        <div id="no-results" class="hidden text-center py-20 bg-white border border-stone-100 rounded-sm p-8">
+            <i class="fa-solid fa-ban text-5xl text-stone-300 mb-4 block"></i>
+            <p class="text-stone-600 font-medium mb-2">Hume aapki khoji hui doll nahi mili.</p>
+            <p class="text-xs text-stone-400">Kripya kuch doosra keyword try karein jaise "Princess" ya "Organic".</p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-500 text-xs py-8 border-t border-stone-800 mt-20 text-center">
+        <p>&copy; 2026 Ananya Collection. Real-time Search Node Enabled.</p>
+    </footer>
+
+    <!-- LIVE SEARCH SYSTEM LOGIC -->
+    <script>
+        // Dummy Database Matrix for Website
+        const productsDatabase = [
+            { id: 'prod1', name: 'The Royal Princess Victoria', price: 3499, category: 'Premium Edition', tags: ['princess', 'victoria', 'royal', 'velvet', 'gown'], icon: 'fa-star' },
+            { id: 'prod2', name: 'Cuddly Mia - Organic Fabric', price: 1850, category: 'Plush Collection', tags: ['mia', 'organic', 'fabric', 'cotton', 'plush'], icon: 'fa-crown' },
+            { id: 'prod3', name: 'Classic Ballerina Bella', price: 2200, category: 'Dance Series', tags: ['ballerina', 'bella', 'pink', 'dance', 'skirt'], icon: 'fa-gem' },
+            { id: 'prod4', name: 'Angelic Sophia Soft Doll', price: 2990, category: 'Premium Edition', tags: ['angelic', 'sophia', 'soft', 'wings', 'white'], icon: 'fa-wand-magic-sparkles' }
+        ];
+
+        // Search engine core logic
+        function performSearch() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const grid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+            const countText = document.getElementById('results-count');
+
+            // Agar input blank hai
+            if (query === '') {
+                grid.innerHTML = '';
+                noResults.classList.add('hidden');
+                countText.innerText = 'Type something to begin search...';
+                return;
+            }
+
+            // Database filter matching query
+            const filteredProducts = productsDatabase.filter(product => {
+                return product.name.toLowerCase().includes(query) || 
+                       product.category.toLowerCase().includes(query) ||
+                       product.tags.some(tag => tag.includes(query));
+            });
+
+            // UI Rendering setup
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                countText.innerText = '0 Items Found';
+            } else {
+                noResults.classList.add('hidden');
+                countText.innerText = `${filteredProducts.length} Elegant Item(s) Found`;
+
+                let cardsHTML = '';
+                filteredProducts.forEach(product => {
+                    cardsHTML += `
+                        <div class="bg-white border border-stone-100 rounded-sm overflow-hidden shadow-sm hover:shadow-md transition duration-300 flex flex-col group">
+                            <!-- Image Frame Box -->
+                            <div class="h-64 bg-stone-50 border-b border-stone-100 flex items-center justify-center relative text-stone-300 group-hover:text-rose-400 transition-colors">
+                                <i class="fa-solid ${product.icon} text-7xl"></i>
+                                <a href="product-detail.html" class="absolute inset-0 flex items-center justify-center bg-stone-900/5 opacity-0 group-hover:opacity-100 transition duration-300 text-xs font-semibold uppercase tracking-widest text-stone-900">
+                                   <span class="bg-white px-4 py-2 border shadow-sm">View Details</span>
+                                </a>
+                            </div>
+                            <!-- Card Content metadata -->
+                            <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                                <div>
+                                    <span class="text-[9px] uppercase tracking-wider text-stone-400 font-bold block mb-1">${product.category}</span>
+                                    <h4 class="serif-font font-medium text-stone-900 text-base group-hover:text-rose-500 transition-colors">
+                                        <a href="product-detail.html">${product.name}</a>
+                                    </h4>
+                                </div>
+                                <div class="flex items-center justify-between pt-2 border-t border-stone-50">
+                                    <span class="font-bold text-stone-900 text-sm">₹${product.price}</span>
+                                    <button onclick="addToBagFromSearch('${product.id}', '${product.name}', ${product.price})" class="text-stone-900 hover:text-rose-600 font-bold text-xs uppercase tracking-widest transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-cart-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                grid.innerHTML = cardsHTML;
+            }
+        }
+
+        // Direct Add To Bag from search view
+        function addToBagFromSearch(id, name, price) {
+            let cart = JSON.parse(localStorage.getItem('dollCart')) || [];
+            let existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id: id, name: name, price: price, quantity: 1 });
+            }
+
+            localStorage.setItem('dollCart', JSON.stringify(cart));
+            alert(`🎉 "${name}" aapke bag mein safely add ho gayi hai.`);
+            updateSearchNavCount();
+        }
+
+        // Cart Indicator Synchronizer
+        function updateSearchNavCount() {
+            const cart = JSON.parse(localStorage.getItem('dollCart')) || [];
+            let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('nav-cart-count').innerText = totalCount;
+        }
+
+        window.onload = updateSearchNavCount;
+    </script>
+
+    <!-- FIREBASE NODE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjwy3v4xMLUUTuW0Zljx_EJyySfvmWR2o",
+            authDomain: "ananya-collection-9b974.firebaseapp.com",
+            projectId: "ananya-collection-9b974",
+            storageBucket: "ananya-collection-9b974.firebasestorage.app",
+            messagingSenderId: "164450811923",
+            appId: "1:164450811923:web:e10a74630f1dc24e227fe6",
+            measurementId: "G-DZXTF3E6VM"
+        };
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
+</body>
+</html>

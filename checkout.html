@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Ananya Collection</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #F9F6F6; 
+        }
+        .serif-font { 
+            font-family: 'Playfair Display', serif; 
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen pb-20">
+
+    <!-- NAVIGATION BAR (EXACTLY LIKE BEFORE) -->
+    <nav class="border-b border-stone-200/80 bg-white p-6 mb-10">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="shop.html" class="serif-font text-xl font-bold text-stone-900"><i class="fa-solid fa-arrow-left-long text-xs mr-2"></i> Return to Showroom</a>
+            <span class="text-xs uppercase font-bold tracking-widest text-stone-400">Secure Order Gateway</span>
+        </div>
+    </nav>
+
+    <!-- MAIN TWO-COLUMN ARCHITECTURE LAYOUT -->
+    <main class="max-w-4xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10">
+        
+        <!-- LEFT COLUMN: SHIPPING DETAILS FORM (EXACTLY 100% LIKE BEFORE) -->
+        <div class="space-y-6">
+            <h2 class="serif-font text-2xl font-bold text-stone-900 border-b border-stone-200 pb-2">Shipping Information</h2>
+            <form id="checkout-main-form" class="space-y-4">
+                <div>
+                    <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Full Name *</label>
+                    <input type="text" id="cust-name" required placeholder="Your good name" class="w-full p-3 border border-stone-200 rounded-sm text-sm focus:outline-none focus:border-stone-900 bg-white">
+                </div>
+                <div>
+                    <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Mobile Phone Number *</label>
+                    <input type="tel" id="cust-phone" required placeholder="10 digit active number" class="w-full p-3 border border-stone-200 rounded-sm text-sm focus:outline-none focus:border-stone-900 bg-white">
+                </div>
+                <div>
+                    <label class="text-[10px] uppercase font-bold tracking-wider text-stone-500 block mb-1">Complete Delivery Address *</label>
+                    <textarea id="cust-address" required rows="4" placeholder="House No, Street, Landmark, City, Pincode" class="w-full p-3 border border-stone-200 rounded-sm text-sm focus:outline-none focus:border-stone-900 bg-white"></textarea>
+                </div>
+
+                <!-- SUBMIT ACTION BUTTON -->
+                <button type="submit" class="w-full bg-stone-900 hover:bg-stone-800 text-white text-xs uppercase tracking-widest font-semibold py-4 transition shadow-md rounded-sm mt-6 cursor-pointer">
+                    Place Order & Submit UTR
+                </button>
+            </form>
+        </div>
+
+        <!-- RIGHT COLUMN: DYNAMIC PAYMENT SUMMARY & QR-UTR LOGIC -->
+        <div class="space-y-6">
+            <h2 class="serif-font text-2xl font-bold text-stone-900 border-b border-stone-200 pb-2">Payment Details</h2>
+            
+            <div class="bg-white border border-stone-200 p-6 rounded-sm space-y-6 shadow-sm text-center">
+                <!-- Order Total Summary -->
+                <div>
+                    <span class="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">Total Cart Value</span>
+                    <h3 class="text-3xl font-extrabold text-stone-900 mt-1">₹<span id="checkout-total-bill">2499</span></h3>
+                </div>
+
+                <!-- Dynamic Live QR Container -->
+                <div class="flex flex-col items-center justify-center p-4 bg-stone-50 border border-stone-200 rounded-sm mx-auto max-w-[200px] aspect-square overflow-hidden">
+                    <img id="live-checkout-qr" src="" alt="Scan to Pay" class="w-full h-full object-contain hidden">
+                    <p id="qr-placeholder-text" class="text-xs text-stone-400"><i class="fa-solid fa-spinner animate-spin mr-1"></i> QR loading...</p>
+                </div>
+
+                <!-- Official UPI Text ID Field -->
+                <div class="space-y-1">
+                    <p class="text-[10px] uppercase font-bold text-stone-400 tracking-wider">Official Shop UPI ID</p>
+                    <p id="live-checkout-upi" class="text-xs font-mono font-bold text-stone-800 select-all bg-stone-100 py-1.5 px-3 rounded-sm inline-block">loading...</p>
+                </div>
+
+                <hr class="border-stone-100 my-4">
+
+                <!-- NEW COMPACT UTR INPUT AREA (PLACED EXACTLY BELOW QR & UPI) -->
+                <div class="text-left bg-stone-50 p-4 border border-stone-200/80 rounded-sm space-y-2">
+                    <label class="text-[10px] uppercase font-bold tracking-wider text-stone-600 block">
+                        <i class="fa-solid fa-receipt text-rose-400 mr-1"></i> Transaction UTR Number *
+                    </label>
+                    <p class="text-[10px] text-stone-400 leading-tight">QR scan karke payment karne ke baad milne wala 12-digit transaction number yahan fill karein.</p>
+                    <input type="text" id="pay-utr" form="checkout-main-form" required pattern="[0-9]{12,}" title="Kripya valid 12-digit transaction UTR number dalein" placeholder="e.g., 614920384712" class="w-full p-2.5 bg-white border border-stone-200 rounded-sm text-sm focus:outline-none focus:border-stone-900 tracking-widest font-mono">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CLOUD FIREBASE IMPLEMENTATION -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjwy3v4xMLUUTuW0Zljx_EJyySfvmWR2o",
+            authDomain: "ananya-collection-9b974.firebaseapp.com",
+            projectId: "ananya-collection-9b974",
+            storageBucket: "ananya-collection-9b974.firebasestorage.app",
+            messagingSenderId: "164450811923",
+            appId: "1:164450811923:web:e10a74630f1dc24e227fe6",
+            measurementId: "G-DZXTF3E6VM"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Fetch Live Gateway Details from Admin settings
+        async function fetchGatewayDetails() {
+            try {
+                const docRef = doc(db, "settings", "gateway");
+                const docSnap = await getDoc(docRef);
+                
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if(data.qrUrl) {
+                        document.getElementById('live-checkout-qr').src = data.qrUrl;
+                        document.getElementById('live-checkout-qr').classList.remove('hidden');
+                        document.getElementById('qr-placeholder-text').classList.add('hidden');
+                    }
+                    if(data.upiId) {
+                        document.getElementById('live-checkout-upi').innerText = data.upiId;
+                    }
+                } else {
+                    document.getElementById('live-checkout-upi').innerText = "ananya@ybl";
+                }
+            } catch (err) { 
+                console.error("Gateway fetch failed: ", err); 
+            }
+        }
+
+        // Handle Main Form Submission Logic
+        document.getElementById('checkout-main-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const address = document.getElementById('cust-address').value;
+            const utr = document.getElementById('pay-utr').value; // Binding data from right column input
+            const total = document.getElementById('checkout-total-bill').innerText;
+
+            try {
+                // Submit order packet into cloud database
+                await addDoc(collection(db, "orders"), {
+                    customerName: name,
+                    customerPhone: phone,
+                    shippingAddress: address,
+                    utrNumber: utr,
+                    totalAmount: total,
+                    status: 'Pending Verification',
+                    orderedAt: new Date()
+                });
+
+                alert("🎉 Success! Aapka order receive ho gaya hai aur status 'Pending Verification' par hai. Admin manual check karke confirm karenge.");
+                window.location.href = "shop.html";
+
+            } catch (error) {
+                alert("Database Submission Failed!");
+                console.error(error);
+            }
+        });
+
+        window.addEventListener('load', fetchGatewayDetails);
+    </script>
+</body>
+</html>

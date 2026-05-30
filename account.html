@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Login | Ananya Collection</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FCF9F9;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- MINIMAL HEADER -->
+    <header class="bg-white border-b border-stone-100 py-6 text-center shadow-sm">
+        <a href="index.html" class="serif-font text-3xl font-bold tracking-tight text-stone-900">
+            Ananya <span class="text-rose-500 font-light italic">Collection</span>
+        </a>
+    </header>
+
+    <!-- LOGIN MAIN CARD -->
+    <main class="max-w-md w-full mx-auto px-4 my-auto">
+        <div class="bg-white p-8 border border-stone-100 rounded-sm shadow-md space-y-6 text-center">
+            
+            <div class="space-y-2">
+                <i class="fa-solid fa-user-shield text-4xl text-stone-300 block mb-2"></i>
+                <h1 class="serif-font text-2xl text-stone-900 font-medium">Welcome to Ananya</h1>
+                <p class="text-xs text-stone-500 uppercase tracking-widest">Sign in to manage your orders & boutique profile</p>
+            </div>
+
+            <hr class="border-stone-100">
+
+            <!-- GOOGLE SIGN IN BUTTON -->
+            <button id="google-login-btn" class="w-full flex items-center justify-center gap-3 bg-white border border-stone-300 text-stone-700 font-medium py-3 px-4 rounded-sm hover:bg-stone-50 hover:border-stone-900 transition-all duration-300 cursor-pointer shadow-sm text-sm">
+                <img src="https://upload.wikimedia.org/0/09/Google_percent22Gpercent22_Logo.svg" alt="Google Logo" class="w-5 h-5">
+                <span>Continue with Google</span>
+            </button>
+
+            <p class="text-[11px] text-stone-400 font-light leading-relaxed">
+                By logging in, you agree to our <a href="#" class="underline hover:text-stone-600">Privacy Policy</a> and <a href="#" class="underline hover:text-stone-600">Terms of Service</a>.
+            </p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-500 text-xs py-6 text-center">
+        <p>&copy; 2026 Ananya Collection. Identity Secure Protocol.</p>
+    </footer>
+
+    <!-- FIREBASE AUTH SYSTEM SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // Aapka provide kiya hua Config Panel
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjwy3v4xMLUUTuW0Zljx_EJyySfvmWR2o",
+            authDomain: "ananya-collection-9b974.firebaseapp.com",
+            projectId: "ananya-collection-9b974",
+            storageBucket: "ananya-collection-9b974.firebasestorage.app",
+            messagingSenderId: "164450811923",
+            appId: "1:164450811923:web:e10a74630f1dc24e227fe6",
+            measurementId: "G-DZXTF3E6VM"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        // Google Login Trigger Event
+        document.getElementById('google-login-btn').addEventListener('click', () => {
+            signInWithPopup(auth, provider)
+                .then((result) => {
+                    const user = result.user;
+                    
+                    // User data ko temporary browser session memory me store karna
+                    const userData = {
+                        name: user.displayName,
+                        email: user.email,
+                        photo: user.photoURL
+                    };
+                    localStorage.setItem('ananyaUser', JSON.stringify(userData));
+
+                    alert(`Aapka swagat hai, ${user.displayName}! 🎉`);
+                    // Dashboard page par redirect kar dena
+                    window.location.href = "dashboard.html";
+                })
+                .catch((error) => {
+                    console.error("Auth Error: ", error);
+                    alert("Login fail ho gaya! Kripya dobara koshish karein.");
+                });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Ananya Collection</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F9F6F6;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col md:flex-row">
+
+    <!-- SIDEBAR NAVIGATION (PURANA LAYOUT) -->
+    <aside class="w-full md:w-64 bg-stone-900 text-stone-400 flex flex-col justify-between p-6 border-r border-stone-800">
+        <div class="space-y-8">
+            <div class="border-b border-stone-800 pb-4">
+                <h1 class="serif-font text-2xl font-bold tracking-tight text-white">
+                    Ananya <span class="text-rose-400 font-light italic">Club</span>
+                </h1>
+                <span class="text-[9px] tracking-[0.2em] uppercase text-stone-500 font-semibold block mt-1">Customer Dashboard</span>
+            </div>
+
+            <!-- DYNAMIC GOOGLE ACCOUNT USER PROFILE SECTION -->
+            <div id="user-profile-card" class="flex items-center gap-3 bg-stone-800/40 p-3 rounded-sm border border-stone-800 hidden">
+                <img id="user-avatar" src="" alt="User Image" class="w-10 h-10 rounded-full border border-stone-700 object-cover">
+                <div class="overflow-hidden">
+                    <p id="user-name" class="text-xs font-bold text-white truncate">Loading Account...</p>
+                    <p id="user-email" class="text-[10px] text-stone-500 truncate">Google Signed In</p>
+                </div>
+            </div>
+
+            <nav class="space-y-2 text-xs uppercase tracking-wider font-semibold">
+                <button onclick="switchTab('orders')" id="btn-orders" class="w-full flex items-center gap-3 px-4 py-3 text-white bg-rose-500/10 text-rose-400 rounded-sm transition text-left cursor-pointer">
+                    <i class="fa-solid fa-bag-shopping text-base w-5"></i> My Orders
+                </button>
+                <button onclick="switchTab('profile')" id="btn-profile" class="w-full flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-stone-800 rounded-sm transition text-left cursor-pointer">
+                    <i class="fa-solid fa-user-gear text-base w-5"></i> Account Details
+                </button>
+            </nav>
+        </div>
+
+        <div class="pt-6 border-t border-stone-800 text-[10px] text-stone-600 flex flex-col gap-2">
+            <button id="logout-btn" class="text-left text-rose-400/80 hover:text-rose-400 font-bold uppercase tracking-wider cursor-pointer hidden">
+                <i class="fa-solid fa-right-from-bracket mr-1"></i> Sign Out
+            </button>
+            <a href="shop.html" class="text-stone-500 hover:text-stone-300 transition block"><i class="fa-solid fa-arrow-left-long"></i> Back to Store</a>
+        </div>
+    </aside>
+
+    <!-- MAIN PANELS DISPLAY CONTAINER -->
+    <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+        
+        <!-- LOGIN CHECK / GATEWAY BANNER -->
+        <div id="login-required-box" class="max-w-md mx-auto text-center bg-white border border-stone-200 p-8 rounded-sm shadow-sm space-y-4 mt-10">
+            <i class="fa-solid fa-lock text-stone-300 text-4xl"></i>
+            <h2 class="serif-font text-2xl font-bold text-stone-900">Access Restricted</h2>
+            <p class="text-xs text-stone-500 leading-relaxed">Apne orders ki live tracking aur delivery status dekhne ke liye Google account se login karein.</p>
+            <button id="google-login-btn" class="w-full bg-stone-900 hover:bg-stone-800 text-white text-xs uppercase tracking-widest font-bold py-3.5 px-4 transition rounded-sm cursor-pointer flex items-center justify-center gap-2 shadow-sm">
+                <i class="fa-brands fa-google text-base"></i> Continue with Google
+            </button>
+        </div>
+
+        <!-- MAIN SECURE CONTENT (HIDDEN BY DEFAULT UNTIL LOGIN) -->
+        <div id="secure-dashboard-content" class="hidden space-y-6">
+            
+            <!-- VIEW A: MY ORDERS TIMELINE -->
+            <section id="view-orders" class="space-y-6">
+                <div class="border-b border-stone-200 pb-4">
+                    <h2 class="serif-font text-2xl font-bold text-stone-900">Purchase History</h2>
+                    <p class="text-xs text-stone-400 uppercase tracking-widest mt-0.5">Real-time status of your handmade doll orders</p>
+                </div>
+
+                <!-- Orders Feed Injection Point -->
+                <div id="user-orders-feed" class="space-y-4">
+                    <div class="text-stone-400 text-xs p-4 bg-white border border-stone-200 text-center">Apne orders load ho rahe hain...</div>
+                </div>
+            </section>
+
+            <!-- VIEW B: USER ACCOUNT DETAILS -->
+            <section id="view-profile" class="hidden space-y-6 max-w-xl">
+                <div class="border-b border-stone-200 pb-4">
+                    <h2 class="serif-font text-2xl font-bold text-stone-900">Secure Profile Parameters</h2>
+                    <p class="text-xs text-stone-400 uppercase tracking-widest mt-0.5">Verified synchronization identity details</p>
+                </div>
+
+                <div class="bg-white border border-stone-200 p-6 rounded-sm shadow-sm space-y-4">
+                    <div class="flex items-center gap-4 border-b border-stone-100 pb-4">
+                        <img id="profile-meta-avatar" src="" alt="Avatar" class="w-14 h-14 rounded-full object-cover border border-stone-200">
+                        <div>
+                            <h4 id="profile-meta-name" class="text-sm font-bold text-stone-900">---</h4>
+                            <p id="profile-meta-email" class="text-xs text-stone-500">---</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <span class="text-[9px] uppercase tracking-wider font-bold text-stone-400 block">Identity Provider</span>
+                            <span class="font-semibold text-stone-800"><i class="fa-brands fa-google text-rose-400 mr-1"></i> Google Auth</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] uppercase tracking-wider font-bold text-stone-400 block">Account Security Status</span>
+                            <span class="font-semibold text-emerald-600"><i class="fa-solid fa-circle-check"></i> Verified Holder</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FIREBASE SERVICES ARCHITECTURE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjwy3v4xMLUUTuW0Zljx_EJyySfvmWR2o",
+            authDomain: "ananya-collection-9b974.firebaseapp.com",
+            projectId: "ananya-collection-9b974",
+            storageBucket: "ananya-collection-9b974.firebasestorage.app",
+            messagingSenderId: "164450811923",
+            appId: "1:164450811923:web:e10a74630f1dc24e227fe6",
+            measurementId: "G-DZXTF3E6VM"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        // Sign In Flow Click Listener
+        document.getElementById('google-login-btn').addEventListener('click', async () => {
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (err) { alert("Google Authentication Failed!"); }
+        });
+
+        // Sign Out Listener
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            if(confirm("Log out from your account?")) { await signOut(auth); window.location.reload(); }
+        });
+
+        // Monitor Auth States Matrix
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // UI Toggle Elements
+                document.getElementById('login-required-box').classList.add('hidden');
+                document.getElementById('secure-dashboard-content').classList.remove('hidden');
+                document.getElementById('user-profile-card').classList.remove('hidden');
+                document.getElementById('logout-btn').classList.remove('hidden');
+
+                // 🌟 Dynamically Inject Google Account Data and Images
+                document.getElementById('user-avatar').src = user.photoURL || 'https://via.placeholder.com/150';
+                document.getElementById('user-name').innerText = user.displayName || 'Club Member';
+                document.getElementById('user-email').innerText = user.email;
+
+                // Meta Settings Tab Injection
+                document.getElementById('profile-meta-avatar').src = user.photoURL || 'https://via.placeholder.com/150';
+                document.getElementById('profile-meta-name').innerText = user.displayName;
+                document.getElementById('profile-meta-email').innerText = user.email;
+
+                // Sync User Orders
+                syncUserOrders(user.displayName);
+            } else {
+                document.getElementById('login-required-box').classList.remove('hidden');
+                document.getElementById('secure-dashboard-content').classList.add('hidden');
+                document.getElementById('user-profile-card').classList.add('hidden');
+                document.getElementById('logout-btn').classList.add('hidden');
+            }
+        });
+
+        // Fetch & Populate Orders matching user's identity name
+        async function syncUserOrders(customerName) {
+            try {
+                // Fetching via customer matching parameters
+                const q = query(collection(db, "orders"), where("customerName", "==", customerName));
+                const querySnapshot = await getDocs(q);
+
+                let feedHTML = '';
+
+                if (querySnapshot.size === 0) {
+                    feedHTML = `
+                        <div class="bg-white border text-center p-8 text-stone-400 text-xs rounded-sm">
+                            <i class="fa-solid fa-receipt text-2xl block mb-2 text-stone-200"></i>
+                            Aapke account par abhi tak koi order nahi mila hai.
+                        </div>`;
+                } else {
+                    querySnapshot.forEach((orderDoc) => {
+                        const order = orderDoc.data();
+                        
+                        const statusColor = order.status === 'Confirmed' 
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
+                            : 'bg-amber-50 text-amber-700 border-amber-200 animate-pulse';
+
+                        const iconStatus = order.status === 'Confirmed'
+                            ? '<i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Paid & Approved'
+                            : '<i class="fa-solid fa-spinner animate-spin text-amber-500 mr-1"></i> Waiting Verification';
+
+                        feedHTML += `
+                            <div class="bg-white border border-stone-200 rounded-sm p-5 shadow-sm space-y-4">
+                                <div class="flex justify-between items-start text-xs border-b border-stone-100 pb-3">
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-sm">Order Reference: #${orderDoc.id.slice(0,6).toUpperCase()}</p>
+                                        <p class="text-stone-400 mt-0.5">Destination: ${order.shippingAddress}</p>
+                                    </div>
+                                    <span class="${statusColor} border px-3 py-1 font-bold rounded-full text-[10px] tracking-wider uppercase">
+                                        ${order.status || 'Pending'}
+                                    </span>
+                                </div>
+                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 bg-stone-50 p-3.5 border border-stone-200/60 rounded-sm">
+                                    <div class="text-xs">
+                                        <p class="text-stone-400 uppercase font-bold text-[9px] tracking-wider">Submitted UTR String</p>
+                                        <p class="font-mono font-bold text-stone-800 tracking-wide mt-0.5">${order.utrNumber || '---'}</p>
+                                    </div>
+                                    <div class="sm:text-right text-xs">
+                                        <p class="text-stone-400 font-medium">Order Value Matrix</p>
+                                        <p class="font-extrabold text-stone-900 text-base">₹${order.totalAmount || '0'}</p>
+                                    </div>
+                                </div>
+                                <div class="text-[11px] text-stone-500 font-medium flex items-center">
+                                    ${iconStatus} <span class="ml-1 text-stone-400">(Hum aapke UTR ko manual cross verify kar rahe hain)</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                document.getElementById('user-orders-feed').innerHTML = feedHTML;
+            } catch (err) {
+                console.error(err);
+                document.getElementById('user-orders-feed').innerHTML = `<div class="text-rose-500 text-xs p-4 bg-white border text-center">Sync Error!</div>`;
+            }
+        }
+    </script>
+
+    <!-- CONTROL TABS SWITCHER -->
+    <script>
+        function switchTab(targetView) {
+            const tabs = ['orders', 'profile'];
+            tabs.forEach(view => {
+                document.getElementById(`view-${view}`).classList.add('hidden');
+                document.getElementById(`btn-${view}`).className = "w-full flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-stone-800 rounded-sm transition text-left cursor-pointer";
+            });
+            document.getElementById(`view-${targetView}`).classList.remove('hidden');
+            document.getElementById(`btn-${targetView}`).className = "w-full flex items-center gap-3 px-4 py-3 text-white bg-rose-500/10 text-rose-400 rounded-sm transition text-left cursor-pointer";
+        }
+        window.switchTab = switchTab;
+    </script>
+</body>
+</html>

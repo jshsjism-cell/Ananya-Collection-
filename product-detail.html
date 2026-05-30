@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Princess Victoria | Ananya Collection</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FCF9F9;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <div class="bg-stone-900 text-white text-center py-2 text-xs font-medium tracking-wider">
+        ✨ CELEBRATING COUTURE DOLLS: FREE SHIPPING ON ALL ORDERS ABOVE ₹1,999
+    </div>
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex flex-col">
+                    <a href="index.html" class="serif-font text-3xl font-bold tracking-tight text-stone-900 hover:opacity-90 transition">
+                        Ananya <span class="text-rose-500 font-light italic">Collection</span>
+                    </a>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-stone-400 font-semibold mt-0.5">The Luxury Doll Boutique</span>
+                </div>
+
+                <nav class="hidden md:flex space-x-10 text-sm font-medium tracking-wide uppercase text-stone-600">
+                    <a href="index.html" class="hover:text-stone-900 pb-1 transition-all">Home</a>
+                    <a href="shop.html" class="text-rose-500 border-b-2 border-rose-500 pb-1">Shop All</a>
+                    <a href="categories.html" class="hover:text-stone-900 pb-1 transition-all">Categories</a>
+                    <a href="about.html" class="hover:text-stone-900 pb-1 transition-all">Our Story</a>
+                    <a href="contact.html" class="hover:text-stone-900 pb-1 transition-all">Contact Us</a>
+                </nav>
+
+                <div class="flex items-center space-x-6 text-stone-700">
+                    <a href="search.html" class="hover:text-rose-500 transition"><i class="fa-solid fa-magnifying-glass text-lg"></i></a>
+                    <a href="account.html" class="hover:text-rose-500 transition"><i class="fa-regular fa-user text-lg"></i></a>
+                    <a href="cart.html" class="hover:text-rose-500 transition relative flex items-center">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="nav-cart-count" class="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-xs uppercase tracking-widest text-stone-400">
+        <a href="index.html" class="hover:text-rose-500">Home</a> / <a href="shop.html" class="hover:text-rose-500">Shop</a> / <span class="text-stone-600">The Royal Princess Victoria</span>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 bg-white p-6 md:p-12 border border-stone-100 rounded-sm shadow-sm">
+            
+            <div class="space-y-4">
+                <div class="h-[450px] bg-stone-50 border border-stone-100 flex items-center justify-center relative rounded-sm overflow-hidden">
+                    <span class="absolute top-4 left-4 bg-rose-500 text-white text-[10px] uppercase font-bold tracking-wider px-3 py-1">Collector's Pride</span>
+                    <i id="main-product-icon" class="fa-solid fa-star text-9xl text-stone-200 transition-all duration-300"></i>
+                </div>
+                <div class="grid grid-cols-4 gap-4">
+                    <button onclick="changeView('fa-star')" class="h-20 bg-stone-50 border border-stone-300 flex items-center justify-center text-stone-400 rounded-sm hover:border-stone-900 focus:outline-none">
+                        <i class="fa-solid fa-star text-xl"></i>
+                    </button>
+                    <button onclick="changeView('fa-crown')" class="h-20 bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-400 rounded-sm hover:border-stone-900 focus:outline-none">
+                        <i class="fa-solid fa-crown text-xl"></i>
+                    </button>
+                    <button onclick="changeView('fa-gem')" class="h-20 bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-400 rounded-sm hover:border-stone-900 focus:outline-none">
+                        <i class="fa-solid fa-gem text-xl"></i>
+                    </button>
+                    <button onclick="changeView('fa-wand-magic-sparkles')" class="h-20 bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-400 rounded-sm hover:border-stone-900 focus:outline-none">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-6 flex flex-col justify-center">
+                <div class="space-y-2">
+                    <p class="text-[10px] text-rose-500 font-bold uppercase tracking-[0.2em]">Premium Limited Edition</p>
+                    <h1 class="serif-font text-3xl md:text-4xl text-stone-900 font-medium">The Royal Princess Victoria</h1>
+                    <div class="flex items-center space-x-2 text-amber-500 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <span class="text-stone-400 font-medium ml-1">(4.9 Customer Rating)</span>
+                    </div>
+                </div>
+
+                <div class="flex items-baseline space-x-4 border-y border-stone-100 py-4">
+                    <span class="text-2xl font-bold text-stone-900">₹3,499</span>
+                    <span class="text-xs text-emerald-600 bg-emerald-50 font-bold px-2.5 py-0.5 uppercase tracking-wide rounded-sm"><i class="fa-solid fa-check mr-1"></i> In Stock & Ready to Ship</span>
+                </div>
+
+                <p class="text-stone-600 text-sm font-light leading-relaxed">
+                    Introducing Her Royal Highness, Victoria. Meticulously handcrafted by master artisans, this limited collector's doll features a sparkling, hand-stitched velvet royal gown, a gold-plated miniature tiara, and soft premium hypoallergenic material perfect for timeless play or elegant display.
+                </p>
+
+                <div class="text-xs text-stone-500 grid grid-cols-2 gap-y-2 pt-2">
+                    <p><strong>Material:</strong> Organic Velvet & Cotton</p>
+                    <p><strong>Size:</strong> 18 Inches Tall</p>
+                    <p><strong>Recommended Age:</strong> 3+ Years & Collectors</p>
+                    <p><strong>Safety:</strong> 100% Non-Toxic Certified</p>
+                </div>
+
+                <div class="pt-4 space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-stone-700">Quantity:</span>
+                        <div class="flex items-center border border-stone-200 bg-white">
+                            <button onclick="alterQty(-1)" class="w-10 h-10 hover:bg-stone-100 font-bold text-stone-700 transition">-</button>
+                            <span id="product-qty-count" class="w-10 text-center font-semibold text-sm">1</span>
+                            <button onclick="alterQty(1)" class="w-10 h-10 hover:bg-stone-100 font-bold text-stone-700 transition">+</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <button onclick="triggerProductAdd()" class="w-full bg-stone-900 hover:bg-rose-600 text-white text-xs uppercase tracking-widest py-4 rounded-sm font-bold shadow transition-all duration-300">
+                            Add To Bag <i class="fa-solid fa-bag-shopping ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 text-sm py-12 border-t border-stone-800 mt-20 text-center">
+        <p>&copy; 2026 Ananya Collection. Crafted for Excellence.</p>
+    </footer>
+
+    <script>
+        let currentQty = 1;
+
+        // Quantity handler
+        function alterQty(val) {
+            currentQty += val;
+            if (currentQty < 1) currentQty = 1;
+            document.getElementById('product-qty-count').innerText = currentQty;
+        }
+
+        // Gallery changer
+        function changeView(iconClass) {
+            const mainIcon = document.getElementById('main-product-icon');
+            // Remove previous classes safely
+            mainIcon.className = `fa-solid ${iconClass} text-9xl text-stone-200 transition-all duration-300`;
+        }
+
+        // Add to bag click dynamic sync
+        function triggerProductAdd() {
+            let cart = JSON.parse(localStorage.getItem('dollCart')) || [];
+            const prodId = 'prod1';
+            const prodName = 'The Royal Princess Victoria';
+            const prodPrice = 3499;
+
+            let existingItem = cart.find(item => item.id === prodId);
+            if (existingItem) {
+                existingItem.quantity += currentQty;
+            } else {
+                cart.push({ id: prodId, name: prodName, price: prodPrice, quantity: currentQty });
+            }
+
+            localStorage.setItem('dollCart', JSON.stringify(cart));
+            alert(`🎉 Success! ${currentQty}x "${prodName}" aapke shopping bag mein add ho gayi hai.`);
+            
+            // Sync up header cart status
+            updateNavCount();
+        }
+
+        function updateNavCount() {
+            const cart = JSON.parse(localStorage.getItem('dollCart')) || [];
+            let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('nav-cart-count').innerText = totalCount;
+        }
+
+        window.onload = updateNavCount;
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjwy3v4xMLUUTuW0Zljx_EJyySfvmWR2o",
+            authDomain: "ananya-collection-9b974.firebaseapp.com",
+            projectId: "ananya-collection-9b974",
+            storageBucket: "ananya-collection-9b974.firebasestorage.app",
+            messagingSenderId: "164450811923",
+            appId: "1:164450811923:web:e10a74630f1dc24e227fe6",
+            measurementId: "G-DZXTF3E6VM"
+        };
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
+</body>
+</html>

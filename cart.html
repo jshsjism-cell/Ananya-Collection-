@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Bag | Ananya Collection</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FCF9F9;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex flex-col">
+                    <a href="index.html" class="serif-font text-3xl font-bold tracking-tight text-stone-900 hover:opacity-90 transition">
+                        Ananya <span class="text-rose-500 font-light italic">Collection</span>
+                    </a>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-stone-400 font-semibold mt-0.5">The Luxury Doll Boutique</span>
+                </div>
+
+                <nav class="hidden md:flex space-x-10 text-sm font-medium tracking-wide uppercase text-stone-600">
+                    <a href="index.html" class="hover:text-stone-900 pb-1 transition-all">Home</a>
+                    <a href="shop.html" class="hover:text-stone-900 pb-1 transition-all">Shop All</a>
+                    <a href="categories.html" class="hover:text-stone-900 pb-1 transition-all">Categories</a>
+                    <a href="about.html" class="hover:text-stone-900 pb-1 transition-all">Our Story</a>
+                    <a href="contact.html" class="hover:text-stone-900 pb-1 transition-all">Contact Us</a>
+                </nav>
+
+                <div class="flex items-center space-x-6 text-stone-700">
+                    <a href="search.html" class="hover:text-rose-500 transition"><i class="fa-solid fa-magnifying-glass text-lg"></i></a>
+                    <a href="cart.html" class="text-rose-500 relative flex items-center">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="nav-cart-count" class="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE TITLE -->
+    <div class="bg-stone-100 py-8 text-center">
+        <h1 class="serif-font text-3xl md:text-4xl text-stone-900">Your Shopping Bag</h1>
+        <p class="text-xs text-stone-500 mt-2 uppercase tracking-widest">Review your lovely selections</p>
+    </div>
+
+    <!-- MAIN CART CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col lg:flex-row gap-12">
+            
+            <!-- LEFT: CART ITEMS LIST -->
+            <section class="w-full lg:w-2/3 space-y-6">
+                <div id="cart-empty-message" class="hidden text-center py-12 bg-white border border-stone-100 rounded-sm p-8">
+                    <i class="fa-solid fa-bag-shopping text-5xl text-stone-300 mb-4 block"></i>
+                    <p class="text-stone-600 mb-6">Aapka cart khali hai. Kuch pyaari dolls add karein!</p>
+                    <a href="shop.html" class="bg-stone-900 text-white text-xs uppercase tracking-widest py-3 px-6 hover:bg-rose-600 transition">Go To Shop</a>
+                </div>
+
+                <!-- Container jahan products inject honge -->
+                <div id="cart-items-container" class="space-y-4">
+                    <!-- JavaScript se items yahan dikhenge -->
+                </div>
+            </section>
+
+            <!-- RIGHT: ORDER SUMMARY -->
+            <section id="order-summary-box" class="w-full lg:w-1/3 bg-white p-6 border border-stone-100 rounded-sm shadow-sm h-fit space-y-4">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-stone-900 border-b border-stone-100 pb-3">Order Summary</h3>
+                
+                <div class="flex justify-between text-sm text-stone-600">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">₹0</span>
+                </div>
+                <div class="flex justify-between text-sm text-stone-600">
+                    <span>Shipping</span>
+                    <span id="summary-shipping">Calculated next step</span>
+                </div>
+                
+                <div class="border-t border-stone-100 pt-4 flex justify-between font-bold text-stone-900 text-lg">
+                    <span>Estimated Total</span>
+                    <span id="summary-total">₹0</span>
+                </div>
+
+                <div class="pt-4">
+                    <a href="checkout.html" class="w-full bg-stone-900 text-white text-xs uppercase tracking-widest py-4 rounded-sm font-medium hover:bg-rose-600 transition duration-300 block text-center shadow-md">
+                        Proceed to Checkout <i class="fa-solid fa-arrow-right ml-2 text-[10px]"></i>
+                    </a>
+                </div>
+                
+                <p class="text-[11px] text-stone-400 text-center italic mt-2"><i class="fa-solid fa-lock mr-1"></i> Secure SSL Encrypted Checkout</p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-400 text-sm py-12 border-t border-stone-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-stone-500">
+            <p>&copy; 2026 Ananya Collection. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- CART SYSTEM LOGIC JAVASCRIPT -->
+    <script>
+        // LocalStorage se cart fetch karna
+        function getCart() {
+            return JSON.parse(localStorage.getItem('dollCart')) || [];
+        }
+
+        // Cart save karna
+        function saveCart(cart) {
+            localStorage.setItem('dollCart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        // Quantity Change karne ka system
+        function updateQuantity(id, change) {
+            let cart = getCart();
+            let item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== id); // Remove if 0
+                }
+            }
+            saveCart(cart);
+        }
+
+        // Item fully delete karne ka system
+        function removeItem(id) {
+            let cart = getCart();
+            cart = cart.filter(i => i.id !== id);
+            saveCart(cart);
+        }
+
+        // UI render karne ka function
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById('cart-items-container');
+            const emptyMessage = document.getElementById('cart-empty-message');
+            const summaryBox = document.getElementById('order-summary-box');
+            const navCount = document.getElementById('nav-cart-count');
+            
+            // Total items setting
+            let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            navCount.innerText = totalCount;
+
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                emptyMessage.classList.remove('hidden');
+                summaryBox.classList.add('hidden');
+                return;
+            }
+
+            emptyMessage.classList.add('hidden');
+            summaryBox.classList.remove('hidden');
+
+            let cartHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                let itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                cartHTML += `
+                    <div class="flex items-center justify-between bg-white p-4 border border-stone-100 rounded-sm shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <!-- Dummy Image Placeholder -->
+                            <div class="w-16 h-16 bg-stone-50 rounded border flex items-center justify-center text-stone-400">
+                                <i class="fa-solid fa-star text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="serif-font font-medium text-stone-900">${item.name}</h4>
+                                <p class="text-xs text-stone-500">Price: ₹${item.price}</p>
+                                <button onclick="removeItem('${item.id}')" class="text-xs text-rose-500 hover:underline mt-1 font-medium">Remove</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Quantity Controls -->
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="w-7 h-7 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded flex items-center justify-center font-bold text-sm">-</button>
+                            <span class="text-sm font-semibold w-6 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="w-7 h-7 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded flex items-center justify-center font-bold text-sm">+</button>
+                        </div>
+
+                        <!-- Subtotal for individual item -->
+                        <div class="text-right font-semibold text-stone-900 text-sm w-20">
+                            ₹${itemTotal}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = Math.max(0, cart.length) ? cartHTML : '';
+            
+            // Summary Update
+            document.getElementById('summary-subtotal').innerText = '₹' + subtotal;
+            // Free shipping if total is above 1999
+            let shipping = subtotal > 1999 ? 0 : 150;
+            document.getElementById('summary-shipping').innerText = shipping === 0 ? 'FREE' : '₹' + shipping;
+            document.getElementById('summary-total').innerText = '₹' + (subtotal + shipping);
+        }
+
+        // On Page Load
+        window.onload = function() {
+            renderCart();
+        };
+    </script>
+
+    <!-- FIREBASE ANALYTICS CONFIG -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjwy3v4xMLUUTuW0Zljx_EJyySfvmWR2o",
+            authDomain: "ananya-collection-9b974.firebaseapp.com",
+            projectId: "ananya-collection-9b974",
+            storageBucket: "ananya-collection-9b974.firebasestorage.app",
+            messagingSenderId: "164450811923",
+            appId: "1:164450811923:web:e10a74630f1dc24e227fe6",
+            measurementId: "G-DZXTF3E6VM"
+        };
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
+</body>
+</html>
